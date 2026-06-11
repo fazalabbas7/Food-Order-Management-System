@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #4CAF50;
+        }
+        .header h1 {
+            color: #4CAF50;
+            margin: 0;
+            font-size: 28px;
+        }
+        .order-number {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 20px 0;
+        }
+        .content {
+            padding: 30px 0;
+        }
+        .content h2 {
+            color: #333;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+        .content p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .order-details {
+            background-color: #f8f8f8;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .order-details h3 {
+            color: #333;
+            margin-top: 0;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        .detail-label {
+            font-weight: bold;
+            color: #555;
+        }
+        .detail-value {
+            color: #333;
+        }
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .items-table th {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        .items-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        .items-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .items-table tr:last-child td {
+            border-bottom: none;
+        }
+        .total-section {
+            background-color: #e8f5e9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 16px;
+        }
+        .total-row.final {
+            font-size: 20px;
+            font-weight: bold;
+            color: #4CAF50;
+            border-top: 2px solid #4CAF50;
+            padding-top: 15px;
+            margin-top: 10px;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .status-confirmed {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .status-preparing {
+            background-color: #cce5ff;
+            color: #004085;
+        }
+        .status-ready {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+        .status-completed {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .footer {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #eee;
+            color: #999;
+            font-size: 12px;
+        }
+        .footer a {
+            color: #4CAF50;
+            text-decoration: none;
+        }
+        .thank-you {
+            text-align: center;
+            background-color: #e8f5e9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .thank-you h3 {
+            color: #4CAF50;
+            margin: 0 0 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍽️ Food Order Management</h1>
+        </div>
+        <div class="content">
+            <div class="thank-you">
+                <h3>✅ Order Confirmed!</h3>
+                <p>Thank you for your order, <span th:text="${customerName}">Customer</span>!</p>
+            </div>
+            
+            <div style="text-align: center;">
+                <span class="order-number" th:text="'Order #' + ${order.orderNumber}">Order #ORD-1234567890</span>
+            </div>
+            
+            <div class="order-details">
+                <h3>📋 Order Details</h3>
+                <div class="detail-row">
+                    <span class="detail-label">Order Number:</span>
+                    <span class="detail-value" th:text="${order.orderNumber}">ORD-1234567890</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Order Type:</span>
+                    <span class="detail-value" th:text="${order.orderType}">DELIVERY</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Status:</span>
+                    <span class="status-badge status-pending" th:text="${order.status}">PENDING</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Order Time:</span>
+                    <span class="detail-value" th:text="${#temporals.format(order.orderTime, 'MMMM dd, yyyy HH:mm')}">May 14, 2024 18:30</span>
+                </div>
+                <div class="detail-row" th:if="${order.specialInstructions}">
+                    <span class="detail-label">Special Instructions:</span>
+                    <span class="detail-value" th:text="${order.specialInstructions}">No onions please</span>
+                </div>
+            </div>
+
+            <h3>🍕 Order Items</h3>
+            <table class="items-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Quantity</th>
+                        <th>Unit Price</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="item : ${order.orderItems}">
+                        <td th:text="${item.menuItem.name}">Pizza</td>
+                        <td th:text="${item.quantity}">2</td>
+                        <td th:text="'$' + ${item.unitPrice}">$10.00</td>
+                        <td th:text="'$' + ${item.totalPrice}">$20.00</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="total-section">
+                <div class="total-row">
+                    <span>Subtotal:</span>
+                    <span th:text="'$' + ${order.totalAmount}">$50.00</span>
+                </div>
+                <div class="total-row">
+                    <span>Tax (10%):</span>
+                    <span th:text="'$' + ${order.taxAmount}">$5.00</span>
+                </div>
+                <div class="total-row" th:if="${order.discountAmount > 0}">
+                    <span>Discount:</span>
+                    <span th:text="'-$' + ${order.discountAmount}">-$0.00</span>
+                </div>
+                <div class="total-row final">
+                    <span>Total Amount:</span>
+                    <span th:text="'$' + ${order.finalAmount}">$55.00</span>
+                </div>
+            </div>
+
+            <p>We're preparing your order with care! You'll receive another notification when your order is ready for delivery/pickup.</p>
+            
+            <p>If you have any questions or need to modify your order, please contact our customer service.</p>
+            
+            <p>Best regards,<br>The Food Order Management Team</p>
+        </div>
+        <div class="footer">
+            <p>&copy; 2024 Food Order Management. All rights reserved.</p>
+            <p>This is an automated email. Please do not reply directly.</p>
+        </div>
+    </div>
+</body>
+</html>

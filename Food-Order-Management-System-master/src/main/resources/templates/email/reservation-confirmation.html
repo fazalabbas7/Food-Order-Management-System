@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Reservation Confirmed</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: #f3f4f6;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    .email-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px 10px;
+    }
+    .email-container {
+      background-color: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    }
+    .header {
+      background: linear-gradient(135deg, #2563eb, #dc2626);
+      padding: 40px 30px;
+      text-align: center;
+    }
+    .header-icon {
+      font-size: 48px;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .header h1 {
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      letter-spacing: -0.5px;
+    }
+    .header p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 16px;
+      margin: 0;
+    }
+    .success-badge {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 8px 24px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 12px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .body-content {
+      padding: 36px 30px 24px;
+    }
+    .greeting {
+      font-size: 20px;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+    .greeting-text {
+      color: #6b7280;
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+    .info-card {
+      background-color: #f8fafc;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      border: 1px solid #e5e7eb;
+    }
+    .info-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .info-row:last-child {
+      border-bottom: none;
+    }
+    .info-label {
+      color: #6b7280;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .info-value {
+      color: #111827;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: right;
+    }
+    .info-value.highlight {
+      color: #2563eb;
+    }
+    .status-confirmed {
+      display: inline-block;
+      background-color: #dcfce7;
+      color: #166534;
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, #d1d5db, transparent);
+      margin: 24px 0;
+    }
+    .message-box {
+      background: linear-gradient(135deg, #eff6ff, #fef2f2);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      border-left: 4px solid #2563eb;
+    }
+    .message-box p {
+      color: #374151;
+      font-size: 14px;
+      line-height: 1.7;
+      margin: 0;
+    }
+    .message-box strong {
+      color: #111827;
+    }
+    .cta-button {
+      display: inline-block;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 14px 36px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 600;
+      margin: 8px 0 24px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+      transition: all 0.2s;
+    }
+    .footer {
+      padding: 24px 30px 32px;
+      text-align: center;
+      background-color: #f9fafb;
+      border-top: 1px solid #e5e7eb;
+    }
+    .footer-logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: #2563eb;
+      margin-bottom: 8px;
+    }
+    .footer p {
+      color: #9ca3af;
+      font-size: 12px;
+      line-height: 1.6;
+      margin: 4px 0;
+    }
+    .footer a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+    .social-links {
+      margin: 12px 0;
+    }
+    .social-links a {
+      display: inline-block;
+      margin: 0 6px;
+      color: #9ca3af;
+      font-size: 13px;
+    }
+
+    @media screen and (max-width: 480px) {
+      .email-wrapper { padding: 10px 5px; }
+      .header { padding: 30px 20px; }
+      .header h1 { font-size: 22px; }
+      .body-content { padding: 24px 16px 16px; }
+      .info-card { padding: 16px; }
+      .info-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .info-value { text-align: left; }
+    }
+    @media screen and (min-width: 481px) and (max-width: 768px) {
+      .email-wrapper { padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="email-wrapper">
+    <div class="email-container">
+      <div class="header">
+        <span class="header-icon">🍽️</span>
+        <h1>Reservation Confirmed!</h1>
+        <p>Your table has been successfully booked</p>
+        <span class="success-badge">✅ CONFIRMED</span>
+      </div>
+
+      <div class="body-content">
+        <div class="greeting">Hi <span th:text="${reservationName}">Guest</span>! 👋</div>
+        <div class="greeting-text">
+          Thank you for choosing <strong>Food Order Management</strong>. Your dine-in reservation has been confirmed and we're looking forward to serving you!
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-title">📋 Reservation Details</div>
+          <div class="info-row">
+            <span class="info-label">Reservation ID</span>
+            <span class="info-value highlight" th:text="${'#' + reservationId}">#1</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Status</span>
+            <span class="status-confirmed">Confirmed</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Date &amp; Time</span>
+            <span class="info-value" th:text="${reservationDate}">June 15, 2026 at 7:00 PM</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Number of Guests</span>
+            <span class="info-value" th:text="${numberOfGuests + ' ' + (numberOfGuests == 1 ? 'Guest' : 'Guests')}">4 Guests</span>
+          </div>
+          <div class="info-row" th:if="${tableNumber}">
+            <span class="info-label">Assigned Table</span>
+            <span class="info-value highlight" th:text="${'Table #' + tableNumber}">Table #5</span>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-title">👤 Contact Information</div>
+          <div class="info-row">
+            <span class="info-label">Name</span>
+            <span class="info-value" th:text="${reservationName}">John Doe</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Phone</span>
+            <span class="info-value" th:text="${reservationPhone}">+92 300 1234567</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Email</span>
+            <span class="info-value" th:text="${reservationEmail}">john@example.com</span>
+          </div>
+        </div>
+
+        <div th:if="${#strings.isEmpty(specialRequests) == false}" class="info-card">
+          <div class="info-card-title">📝 Special Requests</div>
+          <p style="color:#374151;font-size:14px;line-height:1.6;margin:0;" th:text="${specialRequests}">No special requests</p>
+        </div>
+
+        <div class="message-box">
+          <p>
+            <strong>⏰ Please arrive on time.</strong> Your table will be reserved for <strong>15 minutes</strong> past the reservation time. If you need to make changes or cancel, please contact us at least 2 hours in advance.
+          </p>
+        </div>
+
+        <div style="text-align: center;">
+          <a th:href="${frontendUrl + '/reservations'}" class="cta-button">View My Reservations</a>
+        </div>
+
+        <div class="divider"></div>
+
+        <p style="color:#6b7280;font-size:13px;line-height:1.6;text-align:center;">
+          If you have any questions or need assistance, feel free to reach out to our support team. We're here to make your dining experience exceptional!
+        </p>
+      </div>
+
+      <div class="footer">
+        <div class="footer-logo">🍽️ Food Order Management</div>
+        <p>123 Gourmet Street, Foodville, Islamabad, Pakistan</p>
+        <p>Phone: +92 300 1234567 &nbsp;|&nbsp; Email: support@foodorder.com</p>
+        <div class="social-links">
+          <a href="#">Facebook</a> &nbsp;|&nbsp;
+          <a href="#">Instagram</a> &nbsp;|&nbsp;
+          <a href="#">Twitter</a>
+        </div>
+        <p style="margin-top:12px;">
+          &copy; 2026 Food Order Management. All rights reserved.<br>
+          This is an automated email. Please do not reply directly.
+        </p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

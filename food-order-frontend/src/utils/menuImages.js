@@ -1,0 +1,60 @@
+const menuItemImages = {
+  // Appetizers
+  'Spring Rolls': '/images/menu-items/spring-rolls.jpg',
+  'Garlic Bread': '/images/menu-items/garlic-bread.jpg',
+  'Chicken Wings': '/images/menu-items/chicken-wings.jpg',
+  'French Fries': '/images/menu-items/french-fries.jpg',
+  'Onion Rings': '/images/menu-items/onion-rings.jpg',
+  'Mozzarella Sticks': '/images/menu-items/mozzarella-sticks.jpg',
+  'Bruschetta': '/images/menu-items/bruschetta.jpg',
+  'Nachos': '/images/menu-items/nachos.jpg',
+  'Stuffed Mushrooms': '/images/menu-items/stuffed-mushrooms.jpg',
+  'Shrimp Cocktail': '/images/menu-items/shrimp-cocktail.jpg',
+  'Caesar Salad': '/images/menu-items/caesar-salad.jpg',
+  'Mini Tacos': '/images/menu-items/mini-tacos.jpg',
+  // Main Course
+  'Grilled Chicken Breast': '/images/menu-items/grilled-chicken.jpg',
+  'Spaghetti Carbonara': '/images/menu-items/spaghetti-carbonara.jpg',
+  'Grilled Steak': '/images/menu-items/grilled-steak.jpg',
+  'Chicken Alfredo': '/images/menu-items/chicken-alfredo.jpg',
+  'Beef Burger': '/images/menu-items/beef-burger.jpg',
+  'Grilled Salmon': '/images/menu-items/grilled-salmon.jpg',
+  'Vegetable Stir Fry': '/images/menu-items/vegetable-stir-fry.jpg',
+  'BBQ Ribs': '/images/menu-items/bbq-ribs.jpg',
+  'Chicken Curry': '/images/menu-items/chicken-curry.jpg',
+  'Beef Stroganoff': '/images/menu-items/beef-stroganoff.jpg',
+  'Mushroom Risotto': '/images/menu-items/mushroom-risotto.jpg',
+  'Grilled Lamb Chops': '/images/menu-items/grilled-lamb-chops.jpg',
+  'Pasta Primavera': '/images/menu-items/pasta-primavera.jpg',
+  // Desserts
+  'Chocolate Lava Cake': '/images/menu-items/chocolate-lava-cake.jpg',
+  'Ice Cream Sundae': '/images/menu-items/ice-cream-sundae.jpg',
+  'Tiramisu': '/images/menu-items/tiramisu.jpg',
+  'Cheesecake': '/images/menu-items/cheesecake.jpg',
+  'Apple Pie': '/images/menu-items/apple-pie.jpg',
+  'Brownie': '/images/menu-items/brownie.jpg',
+  'Creme Brulee': '/images/menu-items/creme-brulee.jpg',
+  'Chocolate Mousse': '/images/menu-items/chocolate-mousse.jpg',
+  'Fruit Tart': '/images/menu-items/fruit-tart.jpg',
+  'Pancakes': '/images/menu-items/pancakes.jpg',
+  'Waffles': '/images/menu-items/waffles.jpg',
+  'Baklava': '/images/menu-items/baklava.jpg',
+  // Beverages
+  'Cola': '/images/menu-items/cola.jpg',
+  'Fresh Orange Juice': '/images/menu-items/orange-juice.jpg',
+  'Lemonade': '/images/menu-items/lemonade.jpg',
+  'Iced Tea': '/images/menu-items/iced-tea.jpg',
+  'Coffee': '/images/menu-items/coffee.jpg',
+  'Milkshake': '/images/menu-items/milkshake.jpg',
+  'Smoothie': '/images/menu-items/smoothie.jpg',
+  'Green Tea': '/images/menu-items/green-tea.jpg',
+  'Mango Juice': '/images/menu-items/mango-juice.jpg',
+  'Watermelon Juice': '/images/menu-items/watermelon-juice.jpg',
+  'Hot Chocolate': '/images/menu-items/hot-chocolate.jpg',
+  'Mint Lemonade': '/images/menu-items/mint-lemonade.jpg',
+};
+
+export const getItemImage = (item) => {
+  if (item.imageUrl) return item.imageUrl;
+  return menuItemImages[item.name || item.menuItemName] || null;
+};
